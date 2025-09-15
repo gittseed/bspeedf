@@ -1,46 +1,103 @@
-# Getting Started with Create React App
+# Chatbot Flow Builder
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A simple, extensible chatbot flow builder created with React and ReactFlow. This application allows users to create chatbot flows by connecting multiple message nodes together to define the conversation flow.
 
-## Available Scripts
+## Live Demo
 
-In the project directory, you can run:
+[View the live demo](#) <!-- Replace with your deployment URL once deployed -->
 
-### `npm start`
+## Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+### Text Node
+- Support for Text Message nodes in the flow
+- Multiple Text Nodes can be added to a single flow
+- Nodes are added via drag and drop from the Nodes Panel
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
 
-### `npm test`
+### Nodes Panel
+- Houses all types of nodes supported by the flow builder
+- Currently supports Text Message nodes
+- Designed to be extensible for adding more node types in the future
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Edge Connections
+- Connect two nodes together to define the flow
+- Source handles can only have one outgoing edge
+- Target handles can have multiple incoming edges
 
-### `npm run build`
+### Settings Panel
+- Replaces the Nodes Panel when a node is selected
+- Provides a text field to edit the content of the selected Text Node
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Save Functionality
+- Save button to persist the flow
+- Validation to ensure proper connections between nodes
+- Error messages for invalid flows
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Technology Stack
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- React with TypeScript
+- [ReactFlow](https://reactflow.dev/) for the flow builder interface
+- Zustand for state management
+- Emotion for styled components
 
-### `npm run eject`
+## Getting Started
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+### Prerequisites
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- Node.js (v14 or higher)
+- npm or yarn
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+### Installation
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+1. Clone the repository
+   ```
+   git clone <repository-url>
+   cd chatbot-flow-builder
+   ```
 
-## Learn More
+2. Install dependencies
+   ```
+   npm install
+   ```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+3. Start the development server
+   ```
+   npm start
+   ```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+5. Open [http://localhost:3000](http://localhost:3000) to view the application in your browser
+
+## Building for Production
+
+```
+npm run build
+```
+
+This creates an optimized production build in the `build` folder that can be deployed.
+
+## Project Structure
+
+```
+src/
+  ├── components/
+  │   ├── FlowBuilder/     # Main flow builder component
+  │   ├── Nodes/           # Custom node components
+  │   ├── NodesPanel/      # Panel for available nodes
+  │   └── SettingsPanel/   # Panel for node settings
+  ├── store/               # State management
+  ├── types/               # TypeScript type definitions
+  ├── App.tsx              # Main application component
+  └── index.tsx            # Entry point
+```
+
+## Future Enhancements
+
+- Support for additional node types (e.g., Input, Condition, API Call)
+- Node grouping and organization features
+- Import/export functionality for flows
+- User authentication and cloud storage for flows
+- Preview mode to test the chatbot flow
+
+## License
+
+MIT
